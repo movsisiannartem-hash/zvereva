@@ -1,6 +1,8 @@
 const menu = document.querySelector('#site-menu');
 const toggle = document.querySelector('.menu-toggle');
 const mobile = window.matchMedia('(max-width: 900px)');
+const statusToast = document.querySelector('.status-toast');
+let statusTimeout;
 
 toggle.hidden = false;
 
@@ -18,6 +20,17 @@ menu.addEventListener('close', () => {
 
 menu.querySelectorAll('a').forEach((link) => {
   link.addEventListener('click', () => menu.close());
+});
+
+document.querySelectorAll('[data-unavailable]').forEach((button) => {
+  button.addEventListener('click', () => {
+    if (menu.open) menu.close();
+    window.clearTimeout(statusTimeout);
+    statusToast.textContent = 'Блок в разработке';
+    statusTimeout = window.setTimeout(() => {
+      statusToast.textContent = '';
+    }, 3200);
+  });
 });
 
 mobile.addEventListener('change', ({ matches }) => {
