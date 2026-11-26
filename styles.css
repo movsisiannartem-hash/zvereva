@@ -334,7 +334,6 @@ html.menu-open, html.menu-open body { overflow-y: hidden; overscroll-behavior: n
 }
 
 @media (width > 900px) {
-  .ribbon { display: none; }
   .description { font-weight: 315; line-height: 1.46; }
 }
 
